@@ -63,6 +63,7 @@ asyncio_default_fixture_loop_scope = "function"
 python_version = "3.11"
 plugins = ["pydantic.mypy"]
 files = ["app", "tests"]
+mypy_path = "$MYPY_CONFIG_FILE_DIR/../ml/scripts"
 warn_unused_configs = true
 
 [[tool.mypy.overrides]]

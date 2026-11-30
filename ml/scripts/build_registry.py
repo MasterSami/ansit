@@ -20,6 +20,10 @@ from app.core.system_certs import use_system_certs_if_requested
 
 use_system_certs_if_requested()
 OUT = REPO / "ml" / "registry" / "reciters.json"
+MANUAL = REPO / "ml" / "registry" / "manual_reciters.json"
+sys.path.insert(0, str(REPO / "ml" / "scripts"))
+from registry_helpers import merge_manual_reciters
+
 MP3QURAN = "https://www.mp3quran.net/api/v3/reciters"
 
 # slug -> (mp3quran reciter id, {EveryAyah folder: style})
@@ -172,6 +176,9 @@ def main() -> int:
             }
         )
         print(f"{slug:16} {registry[-1]['name_en']:32} {registry[-1]['name_ar']}")
+
+    manual = json.loads(MANUAL.read_text(encoding="utf-8")) if MANUAL.exists() else []
+    registry = merge_manual_reciters(registry, manual)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

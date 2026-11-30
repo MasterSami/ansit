@@ -254,3 +254,61 @@ attribution terms, and anything that differs from the build brief.
 - Kamil Yusuf Al-Bahtimi portrait: Wikimedia Commons file page records the
   image as public domain in its source jurisdiction:
   <https://commons.wikimedia.org/wiki/File:Kamil_Yusuf_Al-Bahtimi.jpg>.
+## Additional reciter audio sources (verified 2026-11-29)
+
+These sources were checked to support voice-gallery profiles. Public playback
+does not establish permission to download, train on, or redistribute a
+recording. Raw audio must remain in the local, gitignored cache; only derived
+speaker embeddings may be stored in the gallery.
+
+- **Muhammad Ahmed Shabib (محمد أحمد شبيب):** Way2Quran lists 18 recitations
+  under Hafs from Asim and explicitly labels them *murattal*, at 320 kbps.
+  The sample `https://media.way2quran.com/muhammad-ahmed-shbyb/hafs-an-asim/002-001.mp3`
+  was probed as a 273.7-second MP3. Source page:
+  <https://way2quran.com/ar/reciters/muhammad-ahmed-shbyb>. No explicit reuse
+  license was found.
+- **Mohammad Ayyub Asif (محمد أيوب عاصف):** Quran Pro lists ten complete
+  surahs: 18, 66, 67, 78–81 and 112–114. The direct Kahf file
+  `https://quanticapps.com/quran/Ayyub_Asif/018.mp3` was probed as a
+  3544.1-second MP3; the Kahf and Mulk links were HTTP-range checked. The page
+  confirms the reader and track list but does not label the style of each file.
+  Source: <https://quran-pro.com/ar/reciter/mohammad-ayyub-asif>. No explicit
+  audio reuse license was found.
+- **Ahmed El-Sayed El-Ghitani (أحمد السيد الغيطاني):** the user confirmed
+  this is the intended reader. His channel and published recitations were found at
+  <https://www.youtube.com/channel/UCWB8OdXRf2-woGNO7aLGQ7A>, but no direct
+  downloadable audio source with reuse terms was verified. Do not activate a
+  recognition profile until an authorized reference recording is supplied or
+  a suitable source is confirmed.
+- **Mahmoud Seddik El-Minshawi (محمود صديق المنشاوي):** Islamweb lists 16
+  recordings under more than one category. The Ash-Shura file (surah 42) is
+  categorized as *mujawwad*; Al-Fajr (surah 89) is in a *jalsah* category and
+  is excluded because surah 89 is held out for evaluation. The Ash-Shura MP3
+  was HTTP-range checked. The Ash-Shura sample
+  `https://dl2.islamweb.net/Audio3/quran/mahmood_almenshawi/mojawad/042.mp3?download=1`
+  was probed as a 1744.8-second MP3. Source index:
+  <https://audio.islamweb.net/audio/index.php?page=souraview&qid=889&rid=1>.
+  This is a distinct reciter from his brother Muhammad Seddik al-Minshawi.
+- **Siddiq al-Minshawi (صديق السيد المنشاوي):** the official Cairo Quran Radio
+  catalog has two named recordings, including a 44-minute HLS program and a
+  second 28-minute program. Its API returns time-sensitive HLS URLs for media
+  references 12289869 and 12463866; these were checked at the time of research.
+  The catalog page is
+  <https://misrquran.gov.eg/recorddetails/bb9e01ac-2840-475c-971c-4ac3fc0dccd2>.
+  Use this source for the father only; the EveryAyah/MP3Quran `Minshawy`
+  recordings already in the registry refer to Muhammad Seddik, not his father.
+  The official page states that all rights are reserved by the Egyptian Quran
+  Radio. Do not download it to build embeddings without permission; request an
+  authorized sample instead.
+
+None of the five names above was found as a distinct catalog entry in the
+checked EveryAyah or MP3Quran reciter lists. Do not infer a match from a similar
+name or a shared family surname.
+
+### Registry and fingerprint-build behavior
+
+`ml/scripts/build_registry.py` merges `ml/registry/manual_reciters.json` into the generated MP3Quran/EveryAyah registry. Manual records are kept across registry refreshes; duplicate IDs within one source are rejected, while an ID shared by generated and manual records is merged without erasing non-empty source fields. Raw audio URLs remain metadata only.
+
+`ml/scripts/build_gallery.py` supports curated `sources.external_audio` MP3 files. It excludes `HELDOUT_SURAHS`, caches source audio under the Git-ignored `ml/data/external_audio/`, cuts configured windows, and writes embeddings—not audio—to the gallery. A reciter remains inactive until enough usable clips are embedded and the gallery is saved successfully. Before selecting or downloading external files, the source must have `reuse_authorized: true` and a non-empty `reuse_permission_reference` identifying the applicable license or written authorization; otherwise the build stops before network access. Public playback alone is not enough. The three sources listed above currently have no explicit reuse permission and are marked unauthorized, so they cannot be used to build fingerprints until permission is documented.
+
+The Quran Pro page does not classify Mohammad Ayyub Asif's style, so the registry's `murattal` label is an application-side working classification rather than a source-verified label.

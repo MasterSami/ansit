@@ -1,0 +1,413 @@
+[
+  {
+    "id": "ahmad-kaseb",
+    "name_ar": "أحمد كاسب",
+    "name_en": "Ahmad Kaseb",
+    "country": null,
+    "styles": [
+      "murattal"
+    ],
+    "sources": {
+      "everyayah": [],
+      "mp3quran_id": null,
+      "mp3quran_audio": []
+    },
+    "active": true
+  },
+  {
+    "id": "islam-sobhi",
+    "name_ar": "إسلام صبحي",
+    "name_en": "Islam Sobhi",
+    "country": null,
+    "styles": [
+      "murattal"
+    ],
+    "sources": {
+      "everyayah": [],
+      "mp3quran_id": 253,
+      "mp3quran_audio": [
+        {
+          "style": "murattal",
+          "server": "https://cdn.mp3quran.net/audio/islam-sobhi/r1/",
+          "surah_total": 109,
+          "surah_list": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            38,
+            39,
+            41,
+            42,
+            43,
+            44,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114
+          ]
+        }
+      ]
+    },
+    "active": true
+  },
+  {
+    "id": "muhammad-dibirov",
+    "name_ar": "محمد ديبيروف",
+    "name_en": "Muhammad Dibirov",
+    "country": null,
+    "styles": [
+      "murattal"
+    ],
+    "sources": {
+      "everyayah": [],
+      "mp3quran_id": 21200,
+      "mp3quran_audio": [
+        {
+          "style": "murattal",
+          "server": "https://cdn.mp3quran.net/audio/muhammad-dibirov/r1/",
+          "surah_total": 24,
+          "surah_list": [
+            2,
+            12,
+            13,
+            17,
+            18,
+            19,
+            20,
+            24,
+            26,
+            27,
+            31,
+            32,
+            36,
+            37,
+            41,
+            44,
+            53,
+            55,
+            56,
+            67,
+            70,
+            72,
+            76,
+            79
+          ]
+        }
+      ]
+    },
+    "active": true
+  },
+  {
+    "id": "omar-diaa-al-din",
+    "name_ar": "عمر ضياء الدين",
+    "name_en": "Omar Diaa Al-Din",
+    "country": null,
+    "styles": [
+      "murattal"
+    ],
+    "sources": {
+      "everyayah": [],
+      "mp3quran_id": null,
+      "mp3quran_audio": []
+    },
+    "active": true
+  },
+  {
+    "id": "muhammad-ahmed-shabib",
+    "name_ar": "محمد أحمد شبيب",
+    "name_en": "Muhammad Ahmed Shabib",
+    "country": null,
+    "styles": [
+      "murattal"
+    ],
+    "sources": {
+      "everyayah": [],
+      "mp3quran_id": null,
+      "mp3quran_audio": [],
+      "external_audio": [
+        {
+          "provider": "Way2Quran",
+          "page_url": "https://way2quran.com/ar/reciters/muhammad-ahmed-shbyb",
+          "style": "murattal",
+          "license_status": "no_explicit_reuse_license_found",
+          "reuse_authorized": false,
+          "max_files": 6,
+          "windows_per_file": 6,
+          "files": [
+            {
+              "surah": 2,
+              "url": "https://media.way2quran.com/muhammad-ahmed-shbyb/hafs-an-asim/002-001.mp3"
+            },
+            {
+              "surah": 4,
+              "url": "https://media.way2quran.com/muhammad-ahmed-shbyb/hafs-an-asim/004-001.mp3"
+            },
+            {
+              "surah": 7,
+              "url": "https://media.way2quran.com/muhammad-ahmed-shbyb/hafs-an-asim/007-001.mp3"
+            },
+            {
+              "surah": 10,
+              "url": "https://media.way2quran.com/muhammad-ahmed-shbyb/hafs-an-asim/010-001.mp3"
+            },
+            {
+              "surah": 27,
+              "url": "https://media.way2quran.com/muhammad-ahmed-shbyb/hafs-an-asim/027-001.mp3"
+            },
+            {
+              "surah": 33,
+              "url": "https://media.way2quran.com/muhammad-ahmed-shbyb/hafs-an-asim/033-001.mp3"
+            },
+            {
+              "surah": 37,
+              "url": "https://media.way2quran.com/muhammad-ahmed-shbyb/hafs-an-asim/037-001.mp3"
+            },
+            {
+              "surah": 39,
+              "url": "https://media.way2quran.com/muhammad-ahmed-shbyb/hafs-an-asim/039-001.mp3"
+            },
+            {
+              "surah": 56,
+              "url": "https://media.way2quran.com/muhammad-ahmed-shbyb/hafs-an-asim/056-001.mp3"
+            },
+            {
+              "surah": 57,
+              "url": "https://media.way2quran.com/muhammad-ahmed-shbyb/hafs-an-asim/057-001.mp3"
+            },
+            {
+              "surah": 73,
+              "url": "https://media.way2quran.com/muhammad-ahmed-shbyb/hafs-an-asim/073.mp3"
+            },
+            {
+              "surah": 75,
+              "url": "https://media.way2quran.com/muhammad-ahmed-shbyb/hafs-an-asim/075.mp3"
+            },
+            {
+              "surah": 78,
+              "url": "https://media.way2quran.com/muhammad-ahmed-shbyb/hafs-an-asim/078-001.mp3"
+            },
+            {
+              "surah": 79,
+              "url": "https://media.way2quran.com/muhammad-ahmed-shbyb/hafs-an-asim/079-001.mp3"
+            },
+            {
+              "surah": 91,
+              "url": "https://media.way2quran.com/muhammad-ahmed-shbyb/hafs-an-asim/091.mp3"
+            },
+            {
+              "surah": 93,
+              "url": "https://media.way2quran.com/muhammad-ahmed-shbyb/hafs-an-asim/093.mp3"
+            },
+            {
+              "surah": 94,
+              "url": "https://media.way2quran.com/muhammad-ahmed-shbyb/hafs-an-asim/094-001.mp3"
+            },
+            {
+              "surah": 112,
+              "url": "https://media.way2quran.com/muhammad-ahmed-shbyb/hafs-an-asim/112.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    "active": false
+  },
+  {
+    "id": "mohammad-ayyub-asif",
+    "name_ar": "محمد أيوب عاصف",
+    "name_en": "Mohammad Ayyub Asif",
+    "country": null,
+    "styles": [
+      "murattal"
+    ],
+    "sources": {
+      "everyayah": [],
+      "mp3quran_id": null,
+      "mp3quran_audio": [],
+      "external_audio": [
+        {
+          "provider": "Quran Pro",
+          "page_url": "https://quran-pro.com/ar/reciter/mohammad-ayyub-asif",
+          "style": "murattal",
+          "license_status": "no_explicit_reuse_license_found",
+          "reuse_authorized": false,
+          "max_files": 6,
+          "windows_per_file": 6,
+          "files": [
+            {
+              "surah": 18,
+              "url": "https://quanticapps.com/quran/Ayyub_Asif/018.mp3"
+            },
+            {
+              "surah": 66,
+              "url": "https://quanticapps.com/quran/Ayyub_Asif/066.mp3"
+            },
+            {
+              "surah": 67,
+              "url": "https://quanticapps.com/quran/Ayyub_Asif/067.mp3"
+            },
+            {
+              "surah": 78,
+              "url": "https://quanticapps.com/quran/Ayyub_Asif/078.mp3"
+            },
+            {
+              "surah": 79,
+              "url": "https://quanticapps.com/quran/Ayyub_Asif/079.mp3"
+            },
+            {
+              "surah": 80,
+              "url": "https://quanticapps.com/quran/Ayyub_Asif/080.mp3"
+            },
+            {
+              "surah": 81,
+              "url": "https://quanticapps.com/quran/Ayyub_Asif/081.mp3"
+            },
+            {
+              "surah": 112,
+              "url": "https://quanticapps.com/quran/Ayyub_Asif/112.mp3"
+            },
+            {
+              "surah": 113,
+              "url": "https://quanticapps.com/quran/Ayyub_Asif/113.mp3"
+            },
+            {
+              "surah": 114,
+              "url": "https://quanticapps.com/quran/Ayyub_Asif/114.mp3"
+            }
+          ],
+          "style_verification": "not_labeled_by_source"
+        }
+      ]
+    },
+    "active": false
+  },
+  {
+    "id": "mahmoud-seddik-minshawi",
+    "name_ar": "محمود صديق المنشاوي",
+    "name_en": "Mahmoud Seddik El-Minshawi",
+    "country": null,
+    "styles": [
+      "mujawwad"
+    ],
+    "sources": {
+      "everyayah": [],
+      "mp3quran_id": null,
+      "mp3quran_audio": [],
+      "external_audio": [
+        {
+          "provider": "Islamweb",
+          "page_url": "https://audio.islamweb.net/audio/index.php?page=souraview&qid=889&rid=1",
+          "style": "mujawwad",
+          "license_status": "no_explicit_reuse_license_found",
+          "reuse_authorized": false,
+          "max_files": 1,
+          "windows_per_file": 32,
+          "files": [
+            {
+              "surah": 42,
+              "url": "https://dl2.islamweb.net/Audio3/quran/mahmood_almenshawi/mojawad/042.mp3?download=1"
+            }
+          ]
+        }
+      ]
+    },
+    "active": false
+  }
+]

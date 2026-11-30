@@ -17,9 +17,11 @@ under ml/data/ and is never stored in the gallery or committed.
 import argparse
 import json
 import random
+import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import Any
 
 import httpx
 import numpy as np
@@ -30,6 +32,10 @@ sys.path.insert(0, str(REPO / "backend"))
 from app.core.system_certs import use_system_certs_if_requested
 
 use_system_certs_if_requested()
+sys.path.insert(0, str(REPO / "ml" / "scripts"))
+from gallery_sources import select_external_audio_files
+from registry_helpers import mark_reciters_active
+
 sys.path.insert(0, str(REPO / "ml" / "eval"))
 
 from build_audio_eval import encode, phone_like
@@ -57,6 +63,8 @@ MIN_CLIPS = 30  # studio clips per voice, before phone-like copies
 # For reciters only on mp3quran: full-surah files, cut into windows. Mid-length
 # surahs, none held out for evaluation; the first ones the reciter has are used.
 MP3QURAN_CACHE = REPO / "ml" / "data" / "mp3quran"
+EXTERNAL_AUDIO_CACHE = REPO / "ml" / "data" / "external_audio"
+MAX_EXTERNAL_FILE_BYTES = 256 * 1024 * 1024
 MP3QURAN_SURAHS = (13, 15, 25, 31, 32, 34, 35, 21, 14, 50)
 SURAHS_PER_VOICE = 6
 WINDOWS_PER_SURAH = 6
@@ -124,6 +132,48 @@ def download_surahs(
     return found
 
 
+def download_external_audio(slug: str, source: dict[str, Any]) -> tuple[list[Path], int]:
+    """Cache selected full-surah MP3s from a curated external source."""
+    selected, windows_per_file = select_external_audio_files(source, HELDOUT_SURAHS)
+    provider = re.sub(r"[^a-z0-9-]+", "-", str(source.get("provider", "external")).lower()).strip(
+        "-"
+    )
+    provider = provider or "external"
+    cache_dir = EXTERNAL_AUDIO_CACHE / slug / provider
+    paths: list[Path] = []
+    with httpx.Client(timeout=300, follow_redirects=True) as client:
+        for item in selected:
+            path = cache_dir / f"{item['surah']:03d}.mp3"
+            if path.is_file() and 0 < path.stat().st_size <= MAX_EXTERNAL_FILE_BYTES:
+                paths.append(path)
+                continue
+            path.parent.mkdir(parents=True, exist_ok=True)
+            partial = path.with_suffix(path.suffix + ".part")
+            size = 0
+            try:
+                with client.stream("GET", item["url"]) as response:
+                    response.raise_for_status()
+                    content_length = response.headers.get("content-length")
+                    if content_length and int(content_length) > MAX_EXTERNAL_FILE_BYTES:
+                        raise ValueError(f"external audio file exceeds size limit: {item['url']}")
+                    with partial.open("wb") as output:
+                        for chunk in response.iter_bytes():
+                            size += len(chunk)
+                            if size > MAX_EXTERNAL_FILE_BYTES:
+                                raise ValueError(
+                                    f"external audio file exceeds size limit: {item['url']}"
+                                )
+                            output.write(chunk)
+                if size == 0:
+                    raise ValueError(f"external audio file is empty: {item['url']}")
+                partial.replace(path)
+            except Exception:
+                partial.unlink(missing_ok=True)
+                raise
+            paths.append(path)
+    return paths, windows_per_file
+
+
 def ayah_clips(files: list[Path]) -> list[np.ndarray]:
     """One clip per per-ayah file: the middle MAX_CLIP_SEC of each ayah."""
     clips = []
@@ -142,8 +192,10 @@ def ayah_clips(files: list[Path]) -> list[np.ndarray]:
     return clips
 
 
-def surah_clips(files: list[Path]) -> list[np.ndarray]:
-    """WINDOWS_PER_SURAH evenly spaced MAX_CLIP_SEC windows from each full surah."""
+def surah_clips(
+    files: list[Path], *, windows_per_surah: int = WINDOWS_PER_SURAH
+) -> list[np.ndarray]:
+    """Evenly spaced MAX_CLIP_SEC windows from each full-surah file."""
     clips = []
     window = int(MAX_CLIP_SEC * SAMPLE_RATE)
     for path in files:
@@ -155,7 +207,7 @@ def surah_clips(files: list[Path]) -> list[np.ndarray]:
         last = len(audio) - int(SKIP_END_SEC * SAMPLE_RATE) - window
         if last <= first:
             continue
-        for start in np.linspace(first, last, WINDOWS_PER_SURAH).astype(int):
+        for start in np.linspace(first, last, windows_per_surah).astype(int):
             clips.append(audio[start : start + window])
     return clips
 
@@ -211,7 +263,7 @@ def main() -> int:
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         downloads = list(pool.map(lambda job: download(job[1], ayahs), jobs))
     voices_files = [
-        (voice, folder, files, "ayah")
+        (voice, folder, files, "ayah", WINDOWS_PER_SURAH)
         for (voice, folder), files in zip(jobs, downloads, strict=True)
     ]
     # Reciters that EveryAyah does not have: windows of mp3quran's full surahs.
@@ -224,19 +276,37 @@ def main() -> int:
                 r["id"], src["server"], src["style"], multiple_sources=multiple_sources
             )
             label = f"mp3quran:{r['id']}"
-            voices_files.append((Voice(r["id"], src["style"]), label, files, "surah"))
+            voices_files.append(
+                (Voice(r["id"], src["style"]), label, files, "surah", WINDOWS_PER_SURAH)
+            )
+
+    # Curated external files use full-surah windows and are cached under
+    # ml/data/, which is ignored by Git.
+    for r in active:
+        for src in r["sources"].get("external_audio", []):
+            files, windows_per_file = download_external_audio(r["id"], src)
+            label = f"external:{r['id']}:{src.get('provider', 'source')}"
+            voices_files.append(
+                (Voice(r["id"], src["style"]), label, files, "surah", windows_per_file)
+            )
 
     engine = OnnxSpeakerEngine(MODEL, cpu_threads=4)
     built: dict[Voice, np.ndarray] = {}
-    for voice, folder, files, clip_kind in voices_files:
-        clips = ayah_clips(files) if clip_kind == "ayah" else surah_clips(files)
+    for voice, folder, files, clip_kind, windows_per_file in voices_files:
+        clips = (
+            ayah_clips(files)
+            if clip_kind == "ayah"
+            else surah_clips(files, windows_per_surah=windows_per_file)
+        )
         seed = None if args.no_augment else [SEED, *folder.encode()]
-        mp3quran_only = folder.startswith("mp3quran:")
-        vectors = embed_voice(engine, clips, seed, augment_stride=3 if mp3quran_only else 1)
-        minimum = MIN_CLIPS if mp3quran_only else MIN_CLIPS * (1 if args.no_augment else 2)
+        full_surah_source = clip_kind == "surah"
+        vectors = embed_voice(engine, clips, seed, augment_stride=3 if full_surah_source else 1)
+        minimum = MIN_CLIPS if full_surah_source else MIN_CLIPS * (1 if args.no_augment else 2)
         if len(vectors) < minimum:
             raise SystemExit(f"{folder}: only {len(vectors)} usable clips (need {minimum})")
-        built[voice] = vectors
+        built[voice] = (
+            np.concatenate((built[voice], vectors), axis=0) if voice in built else vectors
+        )
         print(f"embedded  {voice.reciter_id:16} {voice.style:9} {len(vectors):3} clips  ({folder})")
 
     # Keep everything already in the gallery that was not rebuilt just now.
@@ -253,6 +323,10 @@ def main() -> int:
         np.concatenate([np.full(len(built[v]), i, dtype=np.intp) for i, v in enumerate(voices)]),
     )
     gallery.save(args.out)
+    if args.out.resolve() == OUT.resolve():
+        built_ids = {voice.reciter_id for voice in built} & wanted
+        if built_ids:
+            mark_reciters_active(REGISTRY, built_ids)
     reciters = len({v.reciter_id for v in voices})
     print(f"gallery   {reciters} reciters, {len(voices)} voices, {len(gallery.embeddings)} clips")
     print(f"wrote     {args.out.relative_to(REPO)}  ({args.out.stat().st_size / 1e6:.1f} MB)")

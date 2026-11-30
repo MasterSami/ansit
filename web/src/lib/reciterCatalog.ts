@@ -1,5 +1,5 @@
-/** Curated library additions. Audio URLs below were checked against MP3Quran's
- * public reciter API; records without audio stay visible as directory entries. */
+/** Curated directory entries. External recordings link to their source page or file;
+ * records without a verified voiceprint remain visible without claiming recognition. */
 export interface CuratedReciter {
   id: string;
   name_ar: string;
@@ -8,6 +8,9 @@ export interface CuratedReciter {
   imageCredit?: string;
   sourceUrl: string;
   audioUrl?: string;
+  sourceLabel?: string;
+  recognitionState?: "permission_required" | "reference_needed";
+  recognitionNote?: string;
 }
 
 const mp3 = (server: string, surah = 1) =>
@@ -299,6 +302,62 @@ export const CURATED_RECITERS: CuratedReciter[] = [
     sourceUrl:
       "https://prh.gov.sa/ar/component/content/article?Itemid=440&id=226",
     audioUrl: mp3("https://cdn.mp3quran.net/audio/abdullah-qarafi/r1/"),
+  },
+  {
+    id: "muhammad-ahmed-shabib",
+    name_ar: "محمد أحمد شبيب",
+    name_en: "Muhammad Ahmed Shabib",
+    sourceUrl: "https://way2quran.com/ar/reciters/muhammad-ahmed-shbyb",
+    sourceLabel: "طريق القرآن",
+    audioUrl:
+      "https://media.way2quran.com/muhammad-ahmed-shbyb/hafs-an-asim/002-001.mp3",
+    recognitionState: "permission_required",
+    recognitionNote: "التسجيل موثق؛ يلزم تأكيد الإذن قبل إنشاء بصمة صوتية.",
+  },
+  {
+    id: "mohammad-ayyub-asif",
+    name_ar: "محمد أيوب عاصف",
+    name_en: "Mohammad Ayyub Asif",
+    sourceUrl: "https://quran-pro.com/ar/reciter/mohammad-ayyub-asif",
+    sourceLabel: "Quran Pro",
+    audioUrl: "https://quanticapps.com/quran/Ayyub_Asif/018.mp3",
+    recognitionState: "permission_required",
+    recognitionNote: "التسجيل موثق؛ يلزم تأكيد الإذن قبل إنشاء بصمة صوتية.",
+  },
+  {
+    id: "mahmoud-seddik-minshawi",
+    name_ar: "محمود صديق المنشاوي",
+    name_en: "Mahmoud Seddik El-Minshawi",
+    sourceUrl:
+      "https://audio.islamweb.net/audio/index.php?page=souraview&qid=889&rid=1",
+    sourceLabel: "إسلام ويب",
+    audioUrl:
+      "https://dl2.islamweb.net/Audio3/quran/mahmood_almenshawi/mojawad/042.mp3?download=1",
+    recognitionState: "permission_required",
+    recognitionNote: "التسجيل موثق؛ يلزم تأكيد الإذن قبل إنشاء بصمة صوتية.",
+  },
+  {
+    id: "ahmed-el-sayed-el-ghitani",
+    name_ar: "أحمد السيد الغيطاني",
+    name_en: "Ahmed El-Sayed El-Ghitani",
+    sourceUrl: "https://www.youtube.com/channel/UCWB8OdXRf2-woGNO7aLGQ7A",
+    sourceLabel: "قناة القارئ على يوتيوب",
+    audioUrl: "https://www.youtube.com/channel/UCWB8OdXRf2-woGNO7aLGQ7A",
+    recognitionState: "reference_needed",
+    recognitionNote: "لم يُتحقق من ملف صوتي صالح لبناء البصمة.",
+  },
+  {
+    id: "siddiq-sayyid-al-minshawi",
+    name_ar: "صديق السيد المنشاوي",
+    name_en: "Siddiq Sayyid El-Minshawi",
+    sourceUrl:
+      "https://misrquran.gov.eg/recorddetails/bb9e01ac-2840-475c-971c-4ac3fc0dccd2",
+    sourceLabel: "إذاعة القرآن الكريم المصرية",
+    audioUrl:
+      "https://misrquran.gov.eg/recorddetails/bb9e01ac-2840-475c-971c-4ac3fc0dccd2",
+    recognitionState: "reference_needed",
+    recognitionNote:
+      "المصدر الرسمي يذكر أن الحقوق محفوظة؛ يلزم إذن أو عينة مصرح بها.",
   },
   {
     id: "saleh-al-maghamsi",
